@@ -1,0 +1,115 @@
+-- [[ DAVI_KDMH: FTAP HUB (KEY SYSTEM: DAVI_FTAP) ]] --
+
+local CorrectKey = "DAVI_FTAP"
+
+-- [[ 1. GUI KEY SYSTEM ]] --
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local Title = Instance.new("TextLabel")
+local KeyInput = Instance.new("TextBox")
+local SubmitBtn = Instance.new("TextButton")
+local UICorner = Instance.new("UICorner")
+
+ScreenGui.Name = "DAVI_KDMH_KeySystem"
+ScreenGui.Parent = game:GetService("CoreGui")
+
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+MainFrame.Position = UDim2.new(0.35, 0, 0.35, 0)
+MainFrame.Size = UDim2.new(0, 300, 0, 170)
+MainFrame.Active = true
+MainFrame.Draggable = true
+
+local Corner = Instance.new("UICorner")
+Corner.CornerRadius = UDim.new(0, 8)
+Corner.Parent = MainFrame
+
+Title.Parent = MainFrame
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.Text = "🔥 DAVI_KDMH KEY SYSTEM 🔥"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 16.000
+Title.Font = Enum.Font.SourceSansBold
+Title.BackgroundTransparency = 1
+
+KeyInput.Parent = MainFrame
+KeyInput.Position = UDim2.new(0.1, 0, 0.3, 0)
+KeyInput.Size = UDim2.new(0.8, 0, 0, 35)
+KeyInput.PlaceholderText = "Enter Key Here..."
+KeyInput.Text = ""
+KeyInput.TextColor3 = Color3.fromRGB(255, 255, 255)
+KeyInput.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+KeyInput.Font = Enum.Font.SourceSans
+
+local InputCorner = Instance.new("UICorner")
+InputCorner.Parent = KeyInput
+
+SubmitBtn.Parent = MainFrame
+SubmitBtn.Position = UDim2.new(0.2, 0, 0.65, 0)
+SubmitBtn.Size = UDim2.new(0.6, 0, 0, 35)
+SubmitBtn.Text = "SUBMIT"
+SubmitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+SubmitBtn.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+SubmitBtn.Font = Enum.Font.SourceSansBold
+
+local BtnCorner = Instance.new("UICorner")
+BtnCorner.Parent = SubmitBtn
+
+-- [[ 2. MAIN FUNCTION (RUNS AFTER CORRECT KEY) ]] --
+local function LoadMainScript()
+    ScreenGui:Destroy()
+
+    -- Notification
+    pcall(function()
+        game:GetService("StarterGui"):SetCore("SendNotification", {
+            Title = "DAVI_KDMH Active",
+            Text = "Key Verified! Loading FOV 120, FPS Boost & FTAP...",
+            Duration = 5
+        })
+    end)
+
+    -- AUTO FOV 120
+    task.spawn(function()
+        while task.wait(0.1) do
+            if workspace.CurrentCamera then
+                workspace.CurrentCamera.FieldOfView = 120
+            end
+        end
+    end)
+
+    -- AUTO FPS BOOST
+    task.spawn(function()
+        pcall(function()
+            if setfpscap then setfpscap(120) end
+            game:GetService("Lighting").GlobalShadows = false
+            game:GetService("Lighting").FogEnd = 9e9
+            for _, v in pairs(game:GetService("Lighting"):GetChildren()) do
+                if v:IsA("PostEffect") or v:IsA("BlurEffect") or v:IsA("SunRaysEffect") then
+                    v.Enabled = false
+                end
+            end
+            settings().Rendering.QualityLevel = 1
+        end)
+    end)
+
+    -- EXECUTE FTAP HUB
+    task.spawn(function()
+        pcall(function()
+            loadstring(game:HttpGet("https://rawscripts.net/raw/Fling-Things-and-People-FTAP-Hub-79081"))()
+        end)
+    end)
+end
+
+-- [[ 3. BUTTON CLICK EVENT ]] --
+SubmitBtn.MouseButton1Click:Connect(function()
+    if KeyInput.Text == CorrectKey then
+        LoadMainScript()
+    else
+        SubmitBtn.Text = "INCORRECT KEY!"
+        SubmitBtn.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+        task.wait(1.5)
+        SubmitBtn.Text = "SUBMIT"
+        SubmitBtn.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+    end
+end)
